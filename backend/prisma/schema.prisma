@@ -1,0 +1,576 @@
+// Savana CMS schema. Source: Notion page "Savana Documentation" (tables and columns), with the
+// deviations listed in docs/savana-cms/README.md. Generated once from tools/gen.mjs, then edited by hand.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique @db.VarChar(100)
+  password String @db.VarChar(255)
+  role String @db.VarChar(100) @default("super_admin")
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("users")
+}
+
+model MediaAsset {
+  id Int @id @default(autoincrement())
+  file_path String @db.VarChar(255)
+  alt_text String? @db.VarChar(255)
+  tag String? @db.VarChar(255)
+  show_in_gallery Boolean @default(false)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  social_links_by_asset_icon_asset SocialLink[] @relation("SocialLink_asset_icon_asset")
+  home_hero_by_background_image HomeHero[] @relation("HomeHero_background_image")
+  section_gallery_images_by_image SectionGalleryImage[] @relation("SectionGalleryImage_image")
+  services_by_icon_asset Service[] @relation("Service_icon_asset")
+  services_by_asset_img_asset Service[] @relation("Service_asset_img_asset")
+  promos_by_asset_img_asset Promo[] @relation("Promo_asset_img_asset")
+  salon_hero_by_background_image_asset SalonHero[] @relation("SalonHero_background_image_asset")
+  about_hero_by_asset AboutHero[] @relation("AboutHero_asset")
+  about_team_members_by_asset AboutTeamMember[] @relation("AboutTeamMember_asset")
+  place_items_by_asset_img_asset PlaceItem[] @relation("PlaceItem_asset_img_asset")
+  artikels_by_thumbnail_image Artikel[] @relation("Artikel_thumbnail_image")
+  artikels_by_social_image Artikel[] @relation("Artikel_social_image")
+  navbars_by_logo_image Navbar[] @relation("Navbar_logo_image")
+  seo_pages_by_share_image SeoPage[] @relation("SeoPage_share_image")
+  home_hero_by_badge_image HomeHero[] @relation("HomeHero_badge_image")
+  savana_infos_by_map_image SavanaInfo[] @relation("SavanaInfo_map_image")
+  about_highlights_by_tree_image AboutHighlight[] @relation("AboutHighlight_tree_image")
+  about_strip_images_by_image AboutStripImage[] @relation("AboutStripImage_image")
+
+  @@map("media_assets")
+}
+
+model Button {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(100)
+  default_label String @db.VarChar(100)
+  url String @db.VarChar(255)
+  open_new_tab Boolean @default(false)
+  is_active Boolean @default(true)
+  icon String? @db.VarChar(255)
+  category String @db.VarChar(50) @default("primary")
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  home_hero_by_primary_button HomeHero[] @relation("HomeHero_primary_button")
+  home_hero_by_secondary_button HomeHero[] @relation("HomeHero_secondary_button")
+  home_call_to_action_by_primary_button HomeCallToAction[] @relation("HomeCallToAction_primary_button")
+  home_call_to_action_by_secondary_button HomeCallToAction[] @relation("HomeCallToAction_secondary_button")
+  promos_by_primary_button Promo[] @relation("Promo_primary_button")
+  navbars_by_cta_button Navbar[] @relation("Navbar_cta_button")
+
+  @@map("buttons")
+}
+
+model SocialLink {
+  id Int @id @default(autoincrement())
+  asset_icon Int?
+  description String? @db.VarChar(255)
+  url String @db.VarChar(255)
+  social_media String @db.VarChar(255)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  asset_icon_asset MediaAsset? @relation("SocialLink_asset_icon_asset", fields: [asset_icon], references: [id], onDelete: SetNull)
+
+  @@map("social_links")
+}
+
+model SavanaInfo {
+  id Int @id @default(autoincrement())
+  address String @db.VarChar(255)
+  time_open DateTime @db.Time(0)
+  time_close DateTime @db.Time(0)
+  map_image_id Int?
+  hours_label String @default("Open Daily") @db.VarChar(60)
+  menu_title String @default("Menu") @db.VarChar(60)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  map_image MediaAsset? @relation("SavanaInfo_map_image", fields: [map_image_id], references: [id], onDelete: SetNull)
+
+  @@map("savana_infos")
+}
+
+model HomeHero {
+  id Int @id @default(autoincrement())
+  background_image_id Int
+  primary_button_id Int?
+  secondary_button_id Int?
+  title_top String @db.VarChar(255)
+  title_highlight String @db.VarChar(255)
+  description String @db.Text
+  badge_title String @db.VarChar(150)
+  badge_subtitle String @db.VarChar(150)
+  badge_image_id Int?
+  review_rank String @default("#1") @db.VarChar(20)
+  review_title String @default("Most Reviewed Spa & Salon") @db.VarChar(150)
+  review_subtitle String @default("in Nusa Lembongan") @db.VarChar(150)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  background_image MediaAsset @relation("HomeHero_background_image", fields: [background_image_id], references: [id], onDelete: Restrict)
+  badge_image MediaAsset? @relation("HomeHero_badge_image", fields: [badge_image_id], references: [id], onDelete: SetNull)
+  primary_button Button? @relation("HomeHero_primary_button", fields: [primary_button_id], references: [id], onDelete: SetNull)
+  secondary_button Button? @relation("HomeHero_secondary_button", fields: [secondary_button_id], references: [id], onDelete: SetNull)
+
+  @@map("home_hero")
+}
+
+model HomeServicesSection {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("home_services")
+}
+
+model HomePromosSection {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  marquee_text String? @db.VarChar(150)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("home_promos")
+}
+
+model HomeCallToAction {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  selected_img Json?
+  primary_button_id Int?
+  secondary_button_id Int?
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  primary_button Button? @relation("HomeCallToAction_primary_button", fields: [primary_button_id], references: [id], onDelete: SetNull)
+  secondary_button Button? @relation("HomeCallToAction_secondary_button", fields: [secondary_button_id], references: [id], onDelete: SetNull)
+
+  @@map("home_call_to_action")
+}
+
+model SectionGalleryImage {
+  id Int @id @default(autoincrement())
+  section_id String @default("home_gallery") @db.VarChar(100)
+  image_id Int
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  image MediaAsset @relation("SectionGalleryImage_image", fields: [image_id], references: [id], onDelete: Cascade)
+
+  @@map("section_gallery_images")
+}
+
+model Need {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(100)
+  is_active Boolean @default(true)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  services_by_need Service[] @relation("Service_need")
+
+  @@map("needs")
+}
+
+model ServiceCategory {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(255)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  services_by_category Service[] @relation("Service_category")
+
+  @@map("service_categories")
+}
+
+model Service {
+  id Int @id @default(autoincrement())
+  category_id Int?
+  need_id Int?
+  icon Int?
+  asset_img Int?
+  name String @db.VarChar(255)
+  target_url String? @db.VarChar(255)
+  is_active Boolean @default(true)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  category ServiceCategory? @relation("Service_category", fields: [category_id], references: [id], onDelete: SetNull)
+  need Need? @relation("Service_need", fields: [need_id], references: [id], onDelete: SetNull)
+  icon_asset MediaAsset? @relation("Service_icon_asset", fields: [icon], references: [id], onDelete: SetNull)
+  asset_img_asset MediaAsset? @relation("Service_asset_img_asset", fields: [asset_img], references: [id], onDelete: SetNull)
+  salon_hero_by_service SalonHero[] @relation("SalonHero_service")
+  service_details_by_service ServiceDetail[] @relation("ServiceDetail_service")
+
+  @@map("services")
+}
+
+model Promo {
+  id Int @id @default(autoincrement())
+  primary_button_id Int?
+  asset_img Int?
+  title String @db.VarChar(255)
+  file_promo String? @db.VarChar(255)
+  badge_text String? @db.VarChar(255)
+  sub_title String? @db.VarChar(255)
+  description String? @db.VarChar(255)
+  highlight_text String? @db.VarChar(255)
+  is_active Boolean @default(true)
+  is_primary Boolean @default(false)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  primary_button Button? @relation("Promo_primary_button", fields: [primary_button_id], references: [id], onDelete: SetNull)
+  asset_img_asset MediaAsset? @relation("Promo_asset_img_asset", fields: [asset_img], references: [id], onDelete: SetNull)
+
+  @@map("promos")
+}
+
+model SalonHero {
+  id Int @id @default(autoincrement())
+  service_id Int
+  background_image Int?
+  title String @db.VarChar(255)
+  page_slug String @unique @db.VarChar(255)
+  highlight_label String? @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  service Service @relation("SalonHero_service", fields: [service_id], references: [id], onDelete: Restrict)
+  background_image_asset MediaAsset? @relation("SalonHero_background_image_asset", fields: [background_image], references: [id], onDelete: SetNull)
+
+  @@map("salon_hero")
+}
+
+model TreatmentMenu {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  empty_note String @default("The full price list for this menu is available on request.") @db.VarChar(255)
+  empty_link_label String @default("Message us on WhatsApp") @db.VarChar(60)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("treatment_menu")
+}
+
+model ServiceDetail {
+  id Int @id @default(autoincrement())
+  service_id Int
+  name String @db.VarChar(255)
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  service Service @relation("ServiceDetail_service", fields: [service_id], references: [id], onDelete: Cascade)
+  service_detail_variants_by_service_detail ServiceDetailVariant[] @relation("ServiceDetailVariant_service_detail")
+
+  @@map("service_details")
+}
+
+model ServiceDetailVariant {
+  id Int @id @default(autoincrement())
+  service_detail_id Int
+  label String? @db.VarChar(100)
+  duration_label Int?
+  duration_price String @db.VarChar(50)
+  note String? @db.VarChar(100)
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  service_detail ServiceDetail @relation("ServiceDetailVariant_service_detail", fields: [service_detail_id], references: [id], onDelete: Cascade)
+
+  @@map("service_detail_variants")
+}
+
+model AboutHero {
+  id Int @id @default(autoincrement())
+  asset_id Int?
+  title String @db.VarChar(255)
+  description String @db.VarChar(255)
+  cta_label String @default("Book via WhatsApp") @db.VarChar(60)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  asset MediaAsset? @relation("AboutHero_asset", fields: [asset_id], references: [id], onDelete: SetNull)
+
+  @@map("about_hero")
+}
+
+model RatingScore {
+  id Int @id @default(autoincrement())
+  stat_social_proof String @db.VarChar(150)
+  rating_score String @db.VarChar(100)
+  rating_stars Int @default(5)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("rating_score")
+}
+
+model AboutPhilosophy {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  quote String @db.VarChar(255)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("about_philosophies")
+}
+
+model AboutHighlight {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  is_active Boolean @default(true)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  tree_image_id Int?
+  tree_image MediaAsset? @relation("AboutHighlight_tree_image", fields: [tree_image_id], references: [id], onDelete: SetNull)
+  about_highlight_items_by_highlight AboutHighlightItem[] @relation("AboutHighlightItem_highlight")
+
+  @@map("about_highlights")
+}
+
+model AboutHighlightItem {
+  id Int @id @default(autoincrement())
+  highlight_id Int
+  title String @db.VarChar(255)
+  description String @db.Text
+  is_default_open Boolean @default(true)
+  is_active Boolean @default(true)
+  sort_order Int @default(0)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  highlight AboutHighlight @relation("AboutHighlightItem_highlight", fields: [highlight_id], references: [id], onDelete: Cascade)
+
+  @@map("about_highlight_items")
+}
+
+model AboutTeam {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  description String @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  about_team_members_by_team AboutTeamMember[] @relation("AboutTeamMember_team")
+
+  @@map("about_team")
+}
+
+model AboutTeamMember {
+  id Int @id @default(autoincrement())
+  team_id Int
+  asset_id Int
+  name String? @db.VarChar(120)
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  team AboutTeam @relation("AboutTeamMember_team", fields: [team_id], references: [id], onDelete: Cascade)
+  asset MediaAsset @relation("AboutTeamMember_asset", fields: [asset_id], references: [id], onDelete: Restrict)
+
+  @@map("about_team_members")
+}
+
+model AboutPlace {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  place_items_by_place PlaceItem[] @relation("PlaceItem_place")
+
+  @@map("about_place")
+}
+
+model PlaceItem {
+  id Int @id @default(autoincrement())
+  place_id Int
+  title String @db.VarChar(255)
+  sub_title String? @db.VarChar(255)
+  asset_img Int?
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  place AboutPlace @relation("PlaceItem_place", fields: [place_id], references: [id], onDelete: Cascade)
+  asset_img_asset MediaAsset? @relation("PlaceItem_asset_img_asset", fields: [asset_img], references: [id], onDelete: SetNull)
+
+  @@map("place_items")
+}
+
+model AboutGallery {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("about_gallery")
+}
+
+model BlogHero {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  description String @db.VarChar(255)
+  back_label String @default("← Back to the blog") @db.VarChar(60)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("blog_hero")
+}
+
+model BlogLatestArticle {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  description String @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("blog_latest_article")
+}
+
+model BlogArticlesSection {
+  id Int @id @default(autoincrement())
+  title String @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("blog_articles")
+}
+
+model Artikel {
+  id Int @id @default(autoincrement())
+  thumbnail_image_id Int?
+  title String @db.VarChar(255)
+  excerpt String @db.Text
+  slug String @unique @db.VarChar(255)
+  content String? @db.LongText
+  author_name String? @db.VarChar(120)
+  reading_time_min Int?
+  status String @db.VarChar(30) @default("draft")
+  published_at DateTime? @db.DateTime(0)
+  /// Article editor: featured flag, story blocks (see article-blocks.ts), taxonomy, SEO/social overrides, read counter.
+  featured Boolean @default(false)
+  thumbnail_alt String? @db.VarChar(255)
+  blocks Json?
+  categories Json?
+  tags Json?
+  views Int @default(0)
+  meta_title String? @db.VarChar(70)
+  meta_description String? @db.VarChar(170)
+  focus_keyword String? @db.VarChar(100)
+  canonical_url String? @db.VarChar(500)
+  social_title String? @db.VarChar(120)
+  social_description String? @db.VarChar(300)
+  social_image_id Int?
+  robots_index Boolean @default(true)
+  robots_follow Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  thumbnail_image MediaAsset? @relation("Artikel_thumbnail_image", fields: [thumbnail_image_id], references: [id], onDelete: SetNull)
+  social_image MediaAsset? @relation("Artikel_social_image", fields: [social_image_id], references: [id], onDelete: SetNull)
+
+  @@map("artikels")
+}
+
+/// Search and share metadata of one public page. A page without a row keeps its built-in title.
+model SeoPage {
+  id Int @id @default(autoincrement())
+  page_key String @unique @db.VarChar(60)
+  title String @db.VarChar(255)
+  description String @db.VarChar(320)
+  share_image_id Int?
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  share_image MediaAsset? @relation("SeoPage_share_image", fields: [share_image_id], references: [id], onDelete: SetNull)
+
+  @@map("seo_pages")
+}
+
+/// A website section the admin switched off ("Hide section" in the CMS). Only hidden sections have a row;
+/// the content of the section stays saved. Keys match the page and section keys of the CMS (home / offer).
+model HiddenSection {
+  id Int @id @default(autoincrement())
+  page_key String @db.VarChar(60)
+  section_key String @db.VarChar(60)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+
+  @@unique([page_key, section_key])
+  @@map("hidden_sections")
+}
+
+/// Photo strip beside the About accordion. Photos show in `sort_order`.
+model AboutStripImage {
+  id Int @id @default(autoincrement())
+  image_id Int
+  object_position String? @db.VarChar(40)
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  image MediaAsset @relation("AboutStripImage_image", fields: [image_id], references: [id], onDelete: Restrict)
+
+  @@map("about_strip_images")
+}
+
+/// A labelled tag on the About tree illustration. Position is a percentage of the illustration's box.
+model AboutTreeHotspot {
+  id Int @id @default(autoincrement())
+  label String @db.VarChar(100)
+  description String? @db.VarChar(500)
+  left_percent Float
+  top_percent Float
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+
+  @@map("about_tree_hotspots")
+}
+
+model Navbar {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(100)
+  logo_image_id Int?
+  cta_button_id Int?
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  logo_image MediaAsset? @relation("Navbar_logo_image", fields: [logo_image_id], references: [id], onDelete: SetNull)
+  cta_button Button? @relation("Navbar_cta_button", fields: [cta_button_id], references: [id], onDelete: SetNull)
+  navigation_items_by_navbar NavigationItem[] @relation("NavigationItem_navbar")
+
+  @@map("navbars")
+}
+
+model NavigationItem {
+  id Int @id @default(autoincrement())
+  navbar_id Int
+  parent_id Int?
+  label String @db.VarChar(100)
+  /// Text shown for this item in the footer menu; empty means the same as `label`.
+  footer_label String? @db.VarChar(100)
+  url String @db.VarChar(255)
+  has_dropdown Boolean @default(false)
+  open_in_new_tab Boolean @default(false)
+  sort_order Int @default(0)
+  is_active Boolean @default(true)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @updatedAt @db.Timestamp(0)
+  navbar Navbar @relation("NavigationItem_navbar", fields: [navbar_id], references: [id], onDelete: Cascade)
+  parent NavigationItem? @relation("NavigationTree", fields: [parent_id], references: [id], onDelete: Cascade)
+  children NavigationItem[] @relation("NavigationTree")
+
+  @@map("navigation_items")
+}
