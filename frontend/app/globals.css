@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic colour tokens from the Savana Figma library */
+  --color-primary: #e99b0b;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #633f00;
+  --color-secondary: #c4a682;
+  --color-secondary-container: #feddb5;
+  --color-on-secondary-container: #594325;
+  --color-tertiary-container: #d1ebb4;
+  --color-surface: #f8eee5;
+  --color-surface-low: #f9efe7;
+  --color-surface-variant: #ffeedd;
+  --color-surface-high: #eae1d9;
+  --color-on-surface: #14100c;
+  --color-on-surface-variant: #5b5144;
+  --color-primary-container: #ffddb4;
+  --color-outline: #b2aaa2;
+  --color-outline-variant: #d3c4b4;
+  --color-overlay-nav: rgba(0, 0, 0, 0.6);
+  --color-footer: #672c04;
+  --color-divider: #cac4d0;
+
+  /* Radius tokens */
+  --radius-chip: 999px;
+  --radius-button: 8px;
+  --radius-card-sm: 12px;
+  --radius-card-md: 16px;
+  --radius-card-lg: 24px;
+
+  /* Type families (loaded via next/font in app/layout.tsx) */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-yeseva), Georgia, serif;
+  --font-script: var(--font-amoresa), cursive;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-up: fade-up 450ms ease-out both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/*
+ * Responsive helpers. The Figma file only defines the 1440px desktop layout, so
+ * these scale it down: desktop values apply from 1280px (xl) and up, and are
+ * exactly the Figma values at 1440px.
+ */
+
+/*
+ * Horizontal page padding: 20px phones, 40px tablets, fluid up to 160px at 1440px.
+ * Past 1440px it keeps growing so backgrounds run edge to edge while the content
+ * stays in the 1440px design column.
+ */
+@utility px-page {
+  padding-inline: 1.25rem;
+
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (min-width: 80rem) {
+    padding-inline: max(clamp(2.5rem, 11.111vw, 10rem), calc((100vw - 90rem) / 2 + 10rem));
+  }
+}
+
+/* Headline/Large (49/59) and Headline/Medium (39/47) with smaller phone sizes. */
+@utility text-headline-lg {
+  font-size: 2rem;
+  line-height: 2.5rem;
+
+  @media (min-width: 48rem) {
+    font-size: 49px;
+    line-height: 59px;
+  }
+}
+
+@utility text-headline-md {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+
+  @media (min-width: 48rem) {
+    font-size: 39px;
+    line-height: 47px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Keyboard focus ring in the brand colour; mouse clicks keep the clean look. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
