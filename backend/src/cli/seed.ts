@@ -149,7 +149,7 @@ async function main() {
       const detail = await prisma.serviceDetail.create({ data: { service_id: service.id, name, sort_order: j + 1 } });
       for (let k = 0; k < s.prices; k++) {
         await prisma.serviceDetailVariant.create({
-          data: { service_detail_id: detail.id, duration_label: 60, duration_price: '195K', sort_order: k + 1 },
+          data: { service_detail_id: detail.id, duration_label: '60', duration_price: '195K', sort_order: k + 1 },
         });
       }
     }

@@ -1,3 +1,4 @@
+import { Transform } from 'class-transformer';
 import { IsBoolean, IsInt, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateServiceDetailVariantDto {
@@ -9,9 +10,12 @@ export class CreateServiceDetailVariantDto {
   @MaxLength(100)
   label?: string | null;
 
+  // A number of minutes ("30") or free text ("30 Min", "1 hour"). A JSON number is accepted and stored as text.
   @IsOptional()
-  @IsInt()
-  duration_label?: number | null;
+  @Transform(({ value }) => (typeof value === 'number' ? String(value) : value))
+  @IsString()
+  @MaxLength(50)
+  duration_label?: string | null;
 
   @IsString()
   @IsNotEmpty()

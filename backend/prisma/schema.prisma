@@ -281,7 +281,7 @@ model ServiceDetailVariant {
   id Int @id @default(autoincrement())
   service_detail_id Int
   label String? @db.VarChar(100)
-  duration_label Int?
+  duration_label String? @db.VarChar(50)
   duration_price String @db.VarChar(50)
   note String? @db.VarChar(100)
   sort_order Int @default(0)
