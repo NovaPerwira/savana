@@ -3720,6 +3720,7 @@ export type ServiceDetailOrderByRelevanceFieldEnum = (typeof ServiceDetailOrderB
 
 export const ServiceDetailVariantOrderByRelevanceFieldEnum = {
   label: 'label',
+  duration_label: 'duration_label',
   duration_price: 'duration_price',
   note: 'note'
 } as const

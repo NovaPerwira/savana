@@ -18,42 +18,10 @@ export function assetUrl(path: string | null | undefined, fallback = ""): string
   return path || fallback;
 }
 
-/**
- * CMS check mode (`SAVANA_CMS_CHECK=1`): every visible text that comes from the CMS gets a " ✓" at the end.
- * Text on the site without a ✓ is written in the code, so it cannot be edited from the CMS.
- * Only keys that hold display text are marked; links, slugs, file paths and dates are left alone.
- */
-const CMS_CHECK = process.env.SAVANA_CMS_CHECK === "1";
-
-const TEXT_KEYS = new Set([
-  "title", "title_top", "title_highlight", "description", "badge_title", "badge_subtitle", "review_rank", "review_title",
-  "review_subtitle", "marquee_text", "name", "label", "default_label", "quote", "stat_social_proof", "rating_score",
-  "excerpt", "content", "author_name", "sub_title", "badge_text", "highlight_text", "highlight_label", "cta_label",
-  "back_label", "address", "hours_label", "menu_title", "empty_note", "empty_link_label", "duration_price",
-]);
-
-/** Marks each line (each paragraph for article content) so a multi-line text shows the ✓ everywhere. */
-const tick = (text: string, key: string) =>
-  text
-    .split(key === "content" ? /(\n\s*\n)/ : /(\n)/)
-    .map((part) => (part.trim() && !part.trimEnd().endsWith("✓") ? `${part} ✓` : part))
-    .join("");
-
-function markCms<T>(data: T, key = ""): T {
-  if (typeof data === "string") return (TEXT_KEYS.has(key) ? tick(data, key) : data) as T;
-  if (Array.isArray(data)) return data.map((item) => markCms(item, key)) as T;
-  if (data && typeof data === "object") {
-    return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, markCms(v, k)])) as T;
-  }
-  return data;
-}
-
-const checked = <T>(data: T): T => (CMS_CHECK ? markCms(data) : data);
-
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${API_URL}${path}`);
   if (!res.ok) throw new Error(`Savana API ${path} responded ${res.status}`);
-  return checked((await res.json()) as T);
+  return (await res.json()) as T;
 }
 
 // ---- Raw API shapes (only the fields the site reads) ----
@@ -163,9 +131,9 @@ export async function getSite(): Promise<SiteData> {
       ctaLabel: button?.label ?? FALLBACK_SITE.ctaLabel,
       address: info?.address ?? FALLBACK_SITE.address,
       hours: info
-        ? `${formatTime(info.time_open, false)} - ${formatTime(info.time_close, true)}${CMS_CHECK ? " ✓" : ""}`
+        ? `${formatTime(info.time_open, false)} - ${formatTime(info.time_close, true)}`
         : FALLBACK_SITE.hours,
-      directionsUrl: info ? directionsFor(`Savana Spa & Salon, ${info.address.replaceAll(" ✓", "")}`) : FALLBACK_SITE.directionsUrl,
+      directionsUrl: info ? directionsFor(`Savana Spa & Salon, ${info.address}`) : FALLBACK_SITE.directionsUrl,
       nav: nav.length > 0 ? nav : FALLBACK_SITE.nav,
       footerLinks:
         nav.length > 0
@@ -559,7 +527,7 @@ export async function getArticle(slug: string): Promise<BlogArticle | null> {
   const res = await fetch(`${API_URL}/blog/articles/slug/${encodeURIComponent(slug)}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Savana API article ${slug} responded ${res.status}`);
-  const article = checked((await res.json()) as ApiArticle);
+  const article = (await res.json()) as ApiArticle;
   const post = toPost(article);
   const cover = article.thumbnail_image;
   return {
@@ -617,7 +585,7 @@ export async function getSeo(pageKey: string, fallback: { title: string; descrip
     const res = await fetch(`${API_URL}/seo/${pageKey}`);
     if (res.status === 404) return { ...fallback, image: "" };
     if (!res.ok) throw new Error(`Savana API /seo/${pageKey} responded ${res.status}`);
-    const row = checked((await res.json()) as { title: string; description: string; share_image: Asset | null });
+    const row = (await res.json()) as { title: string; description: string; share_image: Asset | null };
     return {
       title: row.title || fallback.title,
       description: row.description || fallback.description,

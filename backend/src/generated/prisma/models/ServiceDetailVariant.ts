@@ -29,14 +29,12 @@ export type AggregateServiceDetailVariant = {
 export type ServiceDetailVariantAvgAggregateOutputType = {
   id: number | null
   service_detail_id: number | null
-  duration_label: number | null
   sort_order: number | null
 }
 
 export type ServiceDetailVariantSumAggregateOutputType = {
   id: number | null
   service_detail_id: number | null
-  duration_label: number | null
   sort_order: number | null
 }
 
@@ -44,7 +42,7 @@ export type ServiceDetailVariantMinAggregateOutputType = {
   id: number | null
   service_detail_id: number | null
   label: string | null
-  duration_label: number | null
+  duration_label: string | null
   duration_price: string | null
   note: string | null
   sort_order: number | null
@@ -57,7 +55,7 @@ export type ServiceDetailVariantMaxAggregateOutputType = {
   id: number | null
   service_detail_id: number | null
   label: string | null
-  duration_label: number | null
+  duration_label: string | null
   duration_price: string | null
   note: string | null
   sort_order: number | null
@@ -84,14 +82,12 @@ export type ServiceDetailVariantCountAggregateOutputType = {
 export type ServiceDetailVariantAvgAggregateInputType = {
   id?: true
   service_detail_id?: true
-  duration_label?: true
   sort_order?: true
 }
 
 export type ServiceDetailVariantSumAggregateInputType = {
   id?: true
   service_detail_id?: true
-  duration_label?: true
   sort_order?: true
 }
 
@@ -225,7 +221,7 @@ export type ServiceDetailVariantGroupByOutputType = {
   id: number
   service_detail_id: number
   label: string | null
-  duration_label: number | null
+  duration_label: string | null
   duration_price: string
   note: string | null
   sort_order: number
@@ -261,7 +257,7 @@ export type ServiceDetailVariantWhereInput = {
   id?: Prisma.IntFilter<"ServiceDetailVariant"> | number
   service_detail_id?: Prisma.IntFilter<"ServiceDetailVariant"> | number
   label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
-  duration_label?: Prisma.IntNullableFilter<"ServiceDetailVariant"> | number | null
+  duration_label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   duration_price?: Prisma.StringFilter<"ServiceDetailVariant"> | string
   note?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   sort_order?: Prisma.IntFilter<"ServiceDetailVariant"> | number
@@ -293,7 +289,7 @@ export type ServiceDetailVariantWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServiceDetailVariantWhereInput | Prisma.ServiceDetailVariantWhereInput[]
   service_detail_id?: Prisma.IntFilter<"ServiceDetailVariant"> | number
   label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
-  duration_label?: Prisma.IntNullableFilter<"ServiceDetailVariant"> | number | null
+  duration_label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   duration_price?: Prisma.StringFilter<"ServiceDetailVariant"> | string
   note?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   sort_order?: Prisma.IntFilter<"ServiceDetailVariant"> | number
@@ -328,7 +324,7 @@ export type ServiceDetailVariantScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"ServiceDetailVariant"> | number
   service_detail_id?: Prisma.IntWithAggregatesFilter<"ServiceDetailVariant"> | number
   label?: Prisma.StringNullableWithAggregatesFilter<"ServiceDetailVariant"> | string | null
-  duration_label?: Prisma.IntNullableWithAggregatesFilter<"ServiceDetailVariant"> | number | null
+  duration_label?: Prisma.StringNullableWithAggregatesFilter<"ServiceDetailVariant"> | string | null
   duration_price?: Prisma.StringWithAggregatesFilter<"ServiceDetailVariant"> | string
   note?: Prisma.StringNullableWithAggregatesFilter<"ServiceDetailVariant"> | string | null
   sort_order?: Prisma.IntWithAggregatesFilter<"ServiceDetailVariant"> | number
@@ -339,7 +335,7 @@ export type ServiceDetailVariantScalarWhereWithAggregatesInput = {
 
 export type ServiceDetailVariantCreateInput = {
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -353,7 +349,7 @@ export type ServiceDetailVariantUncheckedCreateInput = {
   id?: number
   service_detail_id: number
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -364,7 +360,7 @@ export type ServiceDetailVariantUncheckedCreateInput = {
 
 export type ServiceDetailVariantUpdateInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -378,7 +374,7 @@ export type ServiceDetailVariantUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   service_detail_id?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -391,7 +387,7 @@ export type ServiceDetailVariantCreateManyInput = {
   id?: number
   service_detail_id: number
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -402,7 +398,7 @@ export type ServiceDetailVariantCreateManyInput = {
 
 export type ServiceDetailVariantUpdateManyMutationInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -415,7 +411,7 @@ export type ServiceDetailVariantUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   service_detail_id?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -456,7 +452,6 @@ export type ServiceDetailVariantCountOrderByAggregateInput = {
 export type ServiceDetailVariantAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   service_detail_id?: Prisma.SortOrder
-  duration_label?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
 }
 
@@ -489,7 +484,6 @@ export type ServiceDetailVariantMinOrderByAggregateInput = {
 export type ServiceDetailVariantSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   service_detail_id?: Prisma.SortOrder
-  duration_label?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
 }
 
@@ -537,7 +531,7 @@ export type ServiceDetailVariantUncheckedUpdateManyWithoutService_detailNestedIn
 
 export type ServiceDetailVariantCreateWithoutService_detailInput = {
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -549,7 +543,7 @@ export type ServiceDetailVariantCreateWithoutService_detailInput = {
 export type ServiceDetailVariantUncheckedCreateWithoutService_detailInput = {
   id?: number
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -591,7 +585,7 @@ export type ServiceDetailVariantScalarWhereInput = {
   id?: Prisma.IntFilter<"ServiceDetailVariant"> | number
   service_detail_id?: Prisma.IntFilter<"ServiceDetailVariant"> | number
   label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
-  duration_label?: Prisma.IntNullableFilter<"ServiceDetailVariant"> | number | null
+  duration_label?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   duration_price?: Prisma.StringFilter<"ServiceDetailVariant"> | string
   note?: Prisma.StringNullableFilter<"ServiceDetailVariant"> | string | null
   sort_order?: Prisma.IntFilter<"ServiceDetailVariant"> | number
@@ -603,7 +597,7 @@ export type ServiceDetailVariantScalarWhereInput = {
 export type ServiceDetailVariantCreateManyService_detailInput = {
   id?: number
   label?: string | null
-  duration_label?: number | null
+  duration_label?: string | null
   duration_price: string
   note?: string | null
   sort_order?: number
@@ -614,7 +608,7 @@ export type ServiceDetailVariantCreateManyService_detailInput = {
 
 export type ServiceDetailVariantUpdateWithoutService_detailInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -626,7 +620,7 @@ export type ServiceDetailVariantUpdateWithoutService_detailInput = {
 export type ServiceDetailVariantUncheckedUpdateWithoutService_detailInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -638,7 +632,7 @@ export type ServiceDetailVariantUncheckedUpdateWithoutService_detailInput = {
 export type ServiceDetailVariantUncheckedUpdateManyWithoutService_detailInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  duration_label?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration_label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   duration_price?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -692,7 +686,7 @@ export type $ServiceDetailVariantPayload<ExtArgs extends runtime.Types.Extension
     id: number
     service_detail_id: number
     label: string | null
-    duration_label: number | null
+    duration_label: string | null
     duration_price: string
     note: string | null
     sort_order: number
@@ -1072,7 +1066,7 @@ export interface ServiceDetailVariantFieldRefs {
   readonly id: Prisma.FieldRef<"ServiceDetailVariant", 'Int'>
   readonly service_detail_id: Prisma.FieldRef<"ServiceDetailVariant", 'Int'>
   readonly label: Prisma.FieldRef<"ServiceDetailVariant", 'String'>
-  readonly duration_label: Prisma.FieldRef<"ServiceDetailVariant", 'Int'>
+  readonly duration_label: Prisma.FieldRef<"ServiceDetailVariant", 'String'>
   readonly duration_price: Prisma.FieldRef<"ServiceDetailVariant", 'String'>
   readonly note: Prisma.FieldRef<"ServiceDetailVariant", 'String'>
   readonly sort_order: Prisma.FieldRef<"ServiceDetailVariant", 'Int'>

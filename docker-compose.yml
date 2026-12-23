@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: savana_cms
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      retries: 20
+
+  # Local only: phpMyAdmin for the db above, http://127.0.0.1:8082 (signs in automatically). Never expose on a server.
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: rootpass
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  savana-api:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3100
+      DATABASE_URL: mysql://root:rootpass@db:3306/savana_cms
+      JWT_SECRET: ganti-dengan-rahasia-minimal-32-karakter-xxxxxxxx
+      CORS_ORIGINS: http://localhost:3000
+      CENTER_CMS_URL: http://localhost:3200
+      CENTER_CMS_PUBLIC_KEY_B64: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUEwcXM1alg5V1F4VXNyeFlpZHVHKwpuRGI1YlBSTnk0WUhxRExLbXA1SGdYbGdvUDNIaFVhQkdkcGFudURZWk84Slg3b3VJbEVGSExGVWlNRlBsNFA0CmRNM2djZFZtc1pJRXlCVGpOaHRYNURZYWhXaUNlVU1mWmQ4ODIyL0c4WExSYUw1MFJwTDBaeHZNYUtodUZQZzYKblIzRllHMUc1ZkVZdlQrTHlKRzhzbytRdlNxamFVR1l5NHdEVWV3YWNDUDRjblk3SVBVZ2w3RGFWRFU0TTJDOApHZk0yRWh1WEtyZ0E2WjFXK3FDZWNuRnp0OTByQkoxbnBoaFVsRytHUFFBdGhiUFlZTEM4MzlPODl0ZWtkeVZQCmdJaWtqNVd1Zm1CTnlOVExwUU1uL3l5akJpYm1sR1lkNzNMTlFSSmNsekNkVG05d3FBWGFNU09LTVgydG94eXkKZHdJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg=="
+    volumes:
+      - uploads:/data/uploads
+      - private:/data/private
+    ports:
+      - "3100:3100"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - savana-api
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
+  uploads:
+  private:
